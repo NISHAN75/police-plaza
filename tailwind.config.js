@@ -5,21 +5,21 @@ export default {
     extend: {
       colors: {
         navy: {
-          DEFAULT: "#0B1F3A",
-          darker: "#071428",
-          lighter: "#12315C",
+          DEFAULT: "rgb(var(--rgb-navy) / <alpha-value>)",
+          darker: "rgb(var(--rgb-navy-darker) / <alpha-value>)",
+          lighter: "rgb(var(--rgb-navy-lighter) / <alpha-value>)",
         },
         gold: {
-          DEFAULT: "#C9A24D",
-          light: "#E6C27A",
-          dark: "#A8812F",
-          border: "rgba(201, 162, 77, 0.35)",
+          DEFAULT: "rgb(var(--rgb-gold) / <alpha-value>)",
+          light: "rgb(var(--rgb-gold-light) / <alpha-value>)",
+          dark: "rgb(var(--rgb-gold-dark) / <alpha-value>)",
+          border: "var(--color-border)",
         },
-        cream: "#FAF7F0",
+        cream: "rgb(var(--rgb-cream) / <alpha-value>)",
         text: {
-          dark: "#0B1F3A",
-          muted: "#5B6575",
-          light: "#FFFFFF",
+          dark: "var(--color-text-dark)",
+          muted: "var(--color-text-muted)",
+          light: "var(--color-text-light)",
         },
       },
       fontFamily: {
@@ -27,10 +27,10 @@ export default {
         sans: ['"Inter"', "ui-sans-serif", "system-ui", "sans-serif"],
       },
       backgroundImage: {
-        "gold-gradient": "linear-gradient(135deg, #E6C27A, #C9A24D)",
+        "gold-gradient": "var(--gradient-gold)",
       },
       maxWidth: {
-        "container": "80rem",
+        container: "80rem",
       },
     },
   },
