@@ -1,5 +1,5 @@
-import Button from "./Button.jsx";
-import Container from "./Container.jsx";
+import Button from './Button.jsx';
+import Container from './Container.jsx';
 
 function Skyline() {
   return (
@@ -19,11 +19,14 @@ function Skyline() {
 }
 
 export default function CTASection({
-  eyebrow = "",
-  title = "Let’s build something",
-  highlight = "exceptional.",
-  buttonLabel = "Get in touch",
-  buttonTo = "/contact",
+  eyebrow = '',
+  title = 'Let’s build something',
+  highlight = 'exceptional.',
+  buttonLabel = 'Get in touch',
+  buttonTo = '/contact',
+  buttonHref,
+  secondaryButtonLabel,
+  secondaryButtonHref,
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy py-10 text-center text-white md:py-12">
@@ -44,10 +47,19 @@ export default function CTASection({
         <h2 className="mx-auto max-w-3xl font-heading text-2xl font-semibold leading-tight sm:text-3xl md:text-4xl">
           {title} <span className="text-gold">{highlight}</span>
         </h2>
-        <div className="mt-6">
-          <Button to={buttonTo} arrow>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button
+            href={buttonHref}
+            to={buttonHref ? undefined : buttonTo}
+            arrow
+          >
             {buttonLabel}
           </Button>
+          {secondaryButtonLabel && secondaryButtonHref && (
+            <Button href={secondaryButtonHref} variant="outline" arrow>
+              {secondaryButtonLabel}
+            </Button>
+          )}
         </div>
       </Container>
     </section>
