@@ -19,30 +19,32 @@ function Skyline() {
 }
 
 export default function CTASection({
-  eyebrow = "Your next step",
+  eyebrow = "",
   title = "Let’s build something",
   highlight = "exceptional.",
   buttonLabel = "Get in touch",
   buttonTo = "/contact",
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy py-16 text-center text-white md:py-20">
-      <div className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/3 text-gold opacity-[0.12]">
+    <section className="relative isolate overflow-hidden bg-navy py-10 text-center text-white md:py-12">
+      <div className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/3 text-gold opacity-25">
         <Skyline />
       </div>
-      <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/3 scale-x-[-1] text-gold opacity-[0.12]">
+      <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/3 scale-x-[-1] text-gold opacity-25">
         <Skyline />
       </div>
       <Container className="relative">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-gold-light">
-          <span className="mr-3 inline-block h-px w-8 align-middle bg-gold" />
-          {eyebrow}
-          <span className="ml-3 inline-block h-px w-8 align-middle bg-gold" />
-        </p>
-        <h2 className="mx-auto max-w-3xl font-heading text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
-          {title} <span className="text-gold-light">{highlight}</span>
+        {eyebrow && (
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-gold-light">
+            <span className="mr-3 inline-block h-px w-8 align-middle bg-gold" />
+            {eyebrow}
+            <span className="ml-3 inline-block h-px w-8 align-middle bg-gold" />
+          </p>
+        )}
+        <h2 className="mx-auto max-w-3xl font-heading text-2xl font-semibold leading-tight sm:text-3xl md:text-4xl">
+          {title} <span className="text-gold">{highlight}</span>
         </h2>
-        <div className="mt-8">
+        <div className="mt-6">
           <Button to={buttonTo} arrow>
             {buttonLabel}
           </Button>

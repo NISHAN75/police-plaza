@@ -24,6 +24,7 @@ export default {
       },
       fontFamily: {
         heading: ['"Playfair Display"', "Georgia", "serif"],
+        script: ['"Dancing Script"', "cursive"],
         sans: ['"Inter"', "ui-sans-serif", "system-ui", "sans-serif"],
       },
       backgroundImage: {
