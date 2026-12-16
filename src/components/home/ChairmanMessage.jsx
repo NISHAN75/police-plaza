@@ -81,11 +81,13 @@ function PeopleIcon() {
   );
 }
 
-export default function ChairmanMessage() {
+export default function ChairmanMessage({ headingClass }) {
   return (
     <section className="bg-cream py-8">
       <Container>
-        <LineHeading>Chairman &amp; Shareholders Message</LineHeading>
+        <LineHeading>
+          <span className={headingClass}>Chairman &amp; Shareholders Message</span>
+        </LineHeading>
 
         <div className="grid gap-5 lg:grid-cols-2">
           {/* Chairman card: bame photo, dane text */}

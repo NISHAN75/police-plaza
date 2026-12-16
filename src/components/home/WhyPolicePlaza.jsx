@@ -3,21 +3,25 @@ import { Building2, Gem, Handshake, MapPin } from "lucide-react";
 import Container from "../ui/Container.jsx";
 import LineHeading from "./LineHeading.jsx";
 
-// Text ba icon change korte hole shudhu ei list ta edit koro
-const reasons = [
+// Home page er text
+const homeReasons = [
   { icon: MapPin, title: "Prime Location", text: "At the heart of the city" },
   { icon: Building2, title: "Modern Infrastructure", text: "Built for the future" },
   { icon: Handshake, title: "Business Opportunities", text: "Grow your business" },
   { icon: Gem, title: "Exceptional Experience", text: "Shop, work and enjoy" },
 ];
 
-export default function WhyPolicePlaza() {
+const homeHeading = (
+  <>
+    Why <span className="text-gold">Police Plaza?</span>
+  </>
+);
+
+export default function WhyPolicePlaza({ heading = homeHeading, reasons = homeReasons }) {
   return (
     <section className="bg-cream py-8">
       <Container>
-        <LineHeading>
-          Why <span className="text-gold">Police Plaza?</span>
-        </LineHeading>
+        <LineHeading>{heading}</LineHeading>
 
         <ul className="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
           {reasons.map(({ icon: Icon, title, text }, index) => (
