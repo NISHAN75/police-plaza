@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { Building2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { Building2 } from "lucide-react";
+import { useState } from "react";
 import Container from "./Container.jsx";
 
 export default function PageHero({
@@ -15,11 +15,9 @@ export default function PageHero({
   const [imageAvailable, setImageAvailable] = useState(true);
   const highlightIndex = highlight ? title.indexOf(highlight) : -1;
   const sectionSize = compact
-    ? "min-h-[420px] md:min-h-[360px]"
+    ? "min-h-[520px] md:min-h-[540px]"
     : "min-h-[560px] md:min-h-[640px]";
-  const containerSize = compact
-    ? "min-h-[420px] md:min-h-[360px]"
-    : "min-h-[560px] md:min-h-[640px]";
+    const containerSize = sectionSize;
 
   return (
     <section className={`relative isolate ${sectionSize} overflow-hidden bg-navy text-white`}>
@@ -37,7 +35,7 @@ export default function PageHero({
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/25" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/60 via-transparent to-navy/10 md:hidden" />
 
-      <Container className={`flex ${containerSize} items-center py-20`}>
+      <Container className={`flex ${containerSize} items-center pb-14 pt-32`}>
         <motion.div
           className="max-w-2xl"
           initial={{ opacity: 0, y: 18 }}
@@ -56,7 +54,7 @@ export default function PageHero({
             ) : (
               <>
                 {title.slice(0, highlightIndex)}
-                <span className="text-gold-light">
+                <span className="block text-gold-light">
                   {title.slice(highlightIndex, highlightIndex + highlight.length)}
                 </span>
                 {title.slice(highlightIndex + highlight.length)}
