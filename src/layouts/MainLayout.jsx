@@ -13,9 +13,9 @@ export default function MainLayout() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="flex-1">
+      <div className="flex-1">
         <Outlet />
-      </main>
+      </div>
       <Footer />
     </div>
   );
