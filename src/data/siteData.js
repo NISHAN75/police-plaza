@@ -17,8 +17,16 @@ export const floorLinks = [
 
 export const phone = "+880 1234 567890";
 export const email = "info@policeplaza.com";
-export const address = "Police Plaza Concord, Gulshan-1, Dhaka, Bangladesh";
-export const officeHours = "Saturday–Thursday, 9:00 AM–6:00 PM";
+export const address = "Your Office Address Here, Chattogram, Bangladesh";
+export const officeHours = "Mon – Sat, 9AM – 6PM";
+export const mapEmbedUrl =
+  "https://maps.google.com/maps?q=Chattogram%2C%20Bangladesh&z=14&output=embed";
+export const directionsUrl =
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+export const officeSchedule = [
+  { days: "Monday – Saturday", hours: "9:00 AM – 6:00 PM" },
+  { days: "Sunday", hours: "Closed" },
+];
 export const copyrightYear = 2026;
 export const tagline = "Building a Better Tomorrow Together.";
 

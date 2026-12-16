@@ -10,12 +10,19 @@ export default function PageHero({
   subtitle,
   image = "/images/hero.svg",
   ctaButtons = [],
+  compact = false,
 }) {
   const [imageAvailable, setImageAvailable] = useState(true);
   const highlightIndex = highlight ? title.indexOf(highlight) : -1;
+  const sectionSize = compact
+    ? "min-h-[420px] md:min-h-[360px]"
+    : "min-h-[560px] md:min-h-[640px]";
+  const containerSize = compact
+    ? "min-h-[420px] md:min-h-[360px]"
+    : "min-h-[560px] md:min-h-[640px]";
 
   return (
-    <section className="relative isolate min-h-[560px] overflow-hidden bg-navy text-white md:min-h-[640px]">
+    <section className={`relative isolate ${sectionSize} overflow-hidden bg-navy text-white`}>
       {imageAvailable ? (
         <img
           src={image}
@@ -30,7 +37,7 @@ export default function PageHero({
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/25" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/60 via-transparent to-navy/10 md:hidden" />
 
-      <Container className="flex min-h-[560px] items-center py-20 md:min-h-[640px]">
+      <Container className={`flex ${containerSize} items-center py-20`}>
         <motion.div
           className="max-w-2xl"
           initial={{ opacity: 0, y: 18 }}

@@ -24,6 +24,9 @@ export default function CTASection({
   highlight = "exceptional.",
   buttonLabel = "Get in touch",
   buttonTo = "/contact",
+  buttonHref,
+  secondaryButtonLabel,
+  secondaryButtonHref,
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy py-16 text-center text-white md:py-20">
@@ -42,10 +45,15 @@ export default function CTASection({
         <h2 className="mx-auto max-w-3xl font-heading text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
           {title} <span className="text-gold-light">{highlight}</span>
         </h2>
-        <div className="mt-8">
-          <Button to={buttonTo} arrow>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button href={buttonHref} to={buttonHref ? undefined : buttonTo} arrow>
             {buttonLabel}
           </Button>
+          {secondaryButtonLabel && secondaryButtonHref && (
+            <Button href={secondaryButtonHref} variant="outline" arrow>
+              {secondaryButtonLabel}
+            </Button>
+          )}
         </div>
       </Container>
     </section>
