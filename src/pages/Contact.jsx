@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import {
   ArrowRight,
   Building2,
@@ -7,6 +7,7 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
+import { useState } from "react";
 import Button from "../components/ui/Button.jsx";
 import CTASection from "../components/ui/CTASection.jsx";
 import Container from "../components/ui/Container.jsx";
@@ -115,15 +116,14 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [imageAvailable, setImageAvailable] = useState(true);
-  const timeoutRef = useRef(null);
-
-  useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
 
   const updateField = (event) => {
     const { name, value } = event.target;
     setFormData((current) => ({ ...current, [name]: value }));
     setSubmitted(false);
+    setSubmitError("");
     setErrors((current) => {
       if (!current[name]) return current;
       const next = { ...current };
@@ -152,23 +152,46 @@ export default function Contact() {
     });
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const nextErrors = validateForm();
     setErrors(nextErrors);
     setSubmitted(false);
+    setSubmitError("");
 
     if (Object.keys(nextErrors).length > 0) return;
 
     setIsSubmitting(true);
 
-    // Replace this mock delay with your API, Formspree, or EmailJS request.
-    timeoutRef.current = window.setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          fullName: formData.fullName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim() || "Not provided",
+          subject: formData.subject || "General Inquiry",
+          message: formData.message.trim(),
+          time: new Date().toLocaleString("en-BD", {
+            dateStyle: "medium",
+            timeStyle: "short",
+          }),
+        },
+        { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY }
+      );
+
       setSubmitted(true);
       setFormData(initialForm);
       setErrors({});
-    }, 900);
+    } catch (error) {
+      console.error("EmailJS error:", error);
+      setSubmitError(
+        "Sorry, your message could not be sent. Please try again or contact us by phone."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -402,6 +425,15 @@ export default function Contact() {
                   className="rounded-sm border border-emerald-700/20 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
                 >
                   Thank you for your message. We&apos;ll be in touch soon.
+                </p>
+              )}
+
+              {submitError && (
+                <p
+                  role="alert"
+                  className="rounded-sm border border-red-600/20 bg-red-50 px-4 py-3 text-sm text-red-700"
+                >
+                  {submitError}
                 </p>
               )}
             </form>
