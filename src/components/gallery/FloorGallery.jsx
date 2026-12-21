@@ -26,7 +26,7 @@ export default function FloorGallery() {
                 className="group block rounded-md border border-gold-border bg-cream p-2 text-center shadow-md shadow-gold/10 transition hover:-translate-y-1 hover:shadow-lg"
               >
                 <img
-                  src={`/images/floors/${floor.id}.jpg`}
+                  src={floor.image}
                   onError={(event) => {
                     event.currentTarget.onerror = null;
                     event.currentTarget.src = "/images/building-2.svg";

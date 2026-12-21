@@ -25,7 +25,7 @@ export default function Footer() {
           <Link
             to="/"
             className="inline-flex items-center gap-2.5"
-            aria-label="Police Plaza home"
+            aria-label="Police Plaza, Sreenagar, Munshiganj home"
           >
             <Building2
               aria-hidden="true"
@@ -33,7 +33,7 @@ export default function Footer() {
               strokeWidth={1.7}
             />
             <span className="font-heading text-lg font-bold tracking-[0.08em]">
-              POLICE PLAZA
+              Police Plaza, Sreenagar, Munshiganj
             </span>
           </Link>
 
@@ -115,7 +115,7 @@ export default function Footer() {
 
       <div className="border-t border-gold/50">
         <Container className="flex flex-col gap-2 py-4 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {copyrightYear} Police Plaza. All rights reserved.</p>
+          <p>© {copyrightYear} Police Plaza, Sreenagar, Munshiganj. All rights reserved.</p>
           <p className="font-heading text-sm italic text-gold-light">
             {tagline}
           </p>

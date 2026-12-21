@@ -13,7 +13,7 @@ const homeReasons = [
 
 const homeHeading = (
   <>
-    Why <span className="text-gold">Police Plaza?</span>
+    Why <span className="text-gold">Police Plaza, Sreenagar, Munshiganj?</span>
   </>
 );
 

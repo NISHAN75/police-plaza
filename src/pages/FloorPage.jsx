@@ -54,9 +54,9 @@ export default function FloorPage() {
             className="rounded-md border border-gold-border bg-cream p-2 shadow-lg shadow-gold/10"
           >
             <img
-              src={`/images/floors/plan/${floor.id}.jpg`}
+              src={floor.image}
               onError={(event) =>
-                loadNext(event, [`/images/floors/${floor.id}.jpg`, "/images/building-2.svg"])
+                loadNext(event, ["/images/building-2.svg"])
               }
               alt={`${code} ${floor.name}`}
               className="aspect-[16/9] w-full rounded-sm bg-navy object-contain"
@@ -92,7 +92,7 @@ export default function FloorPage() {
                 className="rounded-md border border-gold-border bg-cream p-2 text-center shadow-md shadow-gold/10 transition hover:-translate-y-1 hover:shadow-lg"
               >
                 <img
-                  src={`/images/floors/${item.id}.jpg`}
+                  src={item.image}
                   onError={(event) => loadNext(event, ["/images/building-2.svg"])}
                   alt={`${item.id.toUpperCase()} ${item.name}`}
                   className="aspect-[5/3] w-full rounded-sm object-cover"

@@ -2,32 +2,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { galleryItems as photos } from "../../data/siteData.js";
 import Container from "../ui/Container.jsx";
 
-const big = "col-span-2 row-span-2 md:col-span-6";
-const small = "md:col-span-3";
-
-
-const driveVideo = (id, alt, size) => ({
-  type: "video",
-  alt,
-  size,
-  src: `https://drive.google.com/thumbnail?id=${id}&sz=w1600`,
-  video: `https://drive.google.com/file/d/${id}/preview`, // 
-});
-
-
-const photos = [
-  driveVideo("1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ", "Police Plaza Sreenagar video", big),
-  { src: "/images/gallery/g1.jpg", alt: "Police Plaza building front", size: small },
-  { src: "/images/gallery/g2.jpg", alt: "Shopping atrium", size: small },
-  { src: "/images/gallery/g3.jpg", alt: "Event hall", size: small },
-  { src: "/images/gallery/g4.jpg", alt: "Reception lobby", size: small },
-  { src: "/images/gallery/g5.jpg", alt: "Glass corridor", size: small },
-  { src: "/images/gallery/g6.jpg", alt: "Busy shopping floor", size: small },
-  { src: "/images/gallery/g7.jpg", alt: "Building at night", size: small },
-  { src: "/images/gallery/g8.jpg", alt: "Lounge area", size: small },
-];
+const big = "col-span-2 row-span-2 md:col-span-6"; // video
+const small = "md:col-span-3"; // chobi
 
 function showFallback(event) {
   event.currentTarget.onerror = null;
@@ -39,7 +18,7 @@ const arrowClass =
 
 export default function PhotoGrid() {
   const lenis = useLenis();
-  const [active, setActive] = useState(null); 
+  const [active, setActive] = useState(null); // kon chobi khola ache
   const isOpen = active !== null;
 
   const move = (step) =>
@@ -55,7 +34,7 @@ export default function PhotoGrid() {
     };
 
     const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = "hidden"; // popup khola thakle page scroll bondho
     lenis?.stop();
     window.addEventListener("keydown", onKey);
 
@@ -74,19 +53,19 @@ export default function PhotoGrid() {
           <span className="h-px w-24 bg-gold sm:w-40" />
         </div>
 
-        <div className="grid auto-rows-[130px] grid-cols-2 gap-2 md:auto-rows-[160px] md:grid-cols-12 lg:auto-rows-[190px]">
+        <div className="grid grid-flow-row-dense auto-rows-[130px] grid-cols-2 gap-2 md:auto-rows-[160px] md:grid-cols-12 lg:auto-rows-[190px]">
           {photos.map((photo, index) => (
             <button
               key={photo.src}
               type="button"
               onClick={() => setActive(index)}
-              aria-label={`${photo.type === "video" ? "Play video" : "Open photo"}: ${photo.alt}`}
-              className={`group relative overflow-hidden rounded-md ${photo.size}`}
+              aria-label={`${photo.type === "video" ? "Play video" : "Open photo"}: ${photo.title}`}
+              className={`group relative overflow-hidden rounded-md ${photo.type === "video" ? big : small}`}
             >
               <img
                 src={photo.src}
                 onError={showFallback}
-                alt={photo.alt}
+                alt={photo.title}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
               {photo.type === "video" && (
@@ -107,7 +86,7 @@ export default function PhotoGrid() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={photos[active].alt}
+            aria-label={photos[active].title}
             onClick={() => setActive(null)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -122,7 +101,7 @@ export default function PhotoGrid() {
               >
                 <iframe
                   src={photos[active].video}
-                  title={photos[active].alt}
+                  title={photos[active].title}
                   allow="autoplay; fullscreen"
                   allowFullScreen
                   className="h-full w-full rounded-md border-0 bg-black"
@@ -133,7 +112,7 @@ export default function PhotoGrid() {
                 key={photos[active].src}
                 src={photos[active].src}
                 onError={showFallback}
-                alt={photos[active].alt}
+                alt={photos[active].title}
                 onClick={(event) => event.stopPropagation()}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}

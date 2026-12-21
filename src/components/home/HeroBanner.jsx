@@ -11,7 +11,7 @@ export default function HeroBanner() {
           event.currentTarget.onerror = null;
           event.currentTarget.src = "/images/banner/banner-img-01.jpg";
         }}
-        alt="Police Plaza building at dusk"
+        alt="Police Plaza, Sreenagar, Munshiganj building at dusk"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-right"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-darker via-navy/80 to-transparent" />
@@ -30,7 +30,7 @@ export default function HeroBanner() {
             <span className="block text-gold-light">Beyond Expectations.</span>
           </h1>
           <p className="mt-6 max-w-md text-base leading-7 text-white/85">
-            Police Plaza — a premium commercial real estate and shopping
+            Police Plaza, Sreenagar, Munshiganj — a premium commercial real estate and shopping
             destination, where business, lifestyle and opportunity come
             together.
           </p>

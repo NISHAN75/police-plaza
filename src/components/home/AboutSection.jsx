@@ -33,7 +33,7 @@ export default function AboutSection({ eyebrow, slanted = true, buttonTo = "/abo
               event.currentTarget.onerror = null;
               event.currentTarget.src = "/images/building-1.svg";
             }}
-            alt="Front view of Police Plaza"
+            alt="Front view of Police Plaza, Sreenagar, Munshiganj"
             style={shape}
             className="relative aspect-[5/2] min-h-60 w-full object-cover"
           />
@@ -47,13 +47,10 @@ export default function AboutSection({ eyebrow, slanted = true, buttonTo = "/abo
             </p>
           )}
           <h2 className="font-heading text-3xl font-semibold text-navy md:text-4xl">
-            About <span className="text-gold">Police Plaza</span>
+            About <span className="text-gold">Police Plaza, Sreenagar, Munshiganj</span>
           </h2>
           <p className="mt-4 max-w-md text-sm leading-7 text-navy/85 md:text-base">
-            Police Plaza is a premier commercial complex designed to redefine
-            shopping, business and leisure. With modern infrastructure,
-            strategic location and world-class amenities, it offers an
-            exceptional experience for everyone.
+            Sreenagar Police Plaza, Munshigonj (PPS) is going to be a World Class Shopping Centre at the Heart of Sreenagar Bazar with all the modern facilities exist. This shopping center is located at the next Dhaka-Mawa Highway, beside post office and middle of Sreenagar Bazar. This will be an 'iconic and landmark building at Sreenagar, Munshigonj. All the investment of this project will be safe, secured and the value of investment will increase hugely within very short period. The future of elite shopping experience is the Police Plaza Sreenagar, Munshigonj.
           </p>
           <Button to={buttonTo} arrow className="mt-6">
             Discover More

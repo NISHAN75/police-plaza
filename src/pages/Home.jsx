@@ -1,5 +1,4 @@
 import AboutSection from "../components/home/AboutSection.jsx";
-import ChairmanMessage from "../components/home/ChairmanMessage.jsx";
 import FeaturedProjects from "../components/home/FeaturedProjects.jsx";
 import HeroBanner from "../components/home/HeroBanner.jsx";
 import ProjectGallery from "../components/home/ProjectGallery.jsx";
@@ -14,10 +13,10 @@ export default function Home() {
       <ProjectGallery />
       <FeaturedProjects />
       <WhyPolicePlaza />
-      <ChairmanMessage />
+      {/* <ChairmanMessage /> */}
       <CTASection
         title="Discover Opportunities at"
-        highlight="Police Plaza."
+        highlight="Police Plaza, Sreenagar, Munshiganj."
         buttonLabel="Contact Us"
         buttonTo="/contact"
       />

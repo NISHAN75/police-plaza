@@ -18,10 +18,10 @@ export default function About() {
     <main>
       <PageHero
         compact
-        eyebrow="About Police Plaza"
+        eyebrow="About Police Plaza, Sreenagar, Munshiganj"
         title="Building Spaces. Creating Opportunities."
         highlight="Creating Opportunities."
-        subtitle="Police Plaza is a premier commercial real estate and shopping destination, designed to bring business, lifestyle and community together."
+        subtitle="Police Plaza, Sreenagar, Munshiganj is a premier commercial real estate and shopping destination, designed to bring business, lifestyle and community together."
         image="/images/banner/banner-img-01.jpg"
       />
       <AboutSection eyebrow="Who We Are" slanted={false} buttonTo="/gallery" />

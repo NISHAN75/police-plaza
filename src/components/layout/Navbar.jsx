@@ -16,7 +16,7 @@ function Brand({ onClick }) {
       to="/"
       onClick={onClick}
       className="inline-flex shrink-0 items-center gap-2.5 rounded-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-navy"
-      aria-label="Police Plaza home"
+      aria-label="Police Plaza, Sreenagar, Munshiganj home"
     >
       <Building2
         aria-hidden="true"
