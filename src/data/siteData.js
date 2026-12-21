@@ -18,7 +18,7 @@ export const floorLinks = [
   { id: "l3", label: "L3 – Shopping Floor", to: "/projects/l3", name: "Shopping Floor", image: "/images/gallery/level-3.jpeg" },
   { id: "l4", label: "L4 – Business Floor", to: "/projects/l4", name: "Business Floor", image: "/images/gallery/level-4.jpeg" },
   { id: "l5", label: "L5 – Lifestyle Floor", to: "/projects/l5", name: "Lifestyle Floor", image: "/images/gallery/level-5.jpeg" },
-  { id: "l6", label: "L6 – Floor Plan", to: "/projects/l6", name: "Floor Plan", image: "/images/building-2.svg" },
+  { id: "l6", label: "L6 – Floor Plan", to: "/projects/l6", name: "Floor Plan", image: "/images/gallery/level-6.jpeg" },
 ];
 
 // Phone Numbers

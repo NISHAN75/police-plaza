@@ -6,5 +6,6 @@
   {"type": "image", "title": "Lifestyle Floor", "src": "/images/gallery/level-5.jpeg", "to": "/projects/l5", "home": true},
   {"type": "image", "title": "Lower Ground Floor", "src": "/images/gallery/lower-ground-floor.jpeg", "to": "/projects/lgf"},
   {"type": "image", "title": "Level 1", "src": "/images/gallery/level-1.jpeg", "to": "/projects/l1"},
-  {"type": "image", "title": "Level 2", "src": "/images/gallery/level-2-p-1.jpeg", "to": "/projects/l2"}
+  {"type": "image", "title": "Level 2", "src": "/images/gallery/level-2-p-1.jpeg", "to": "/projects/l2"},
+  {"type": "image", "title": "Level 6", "src": "/images/gallery/level-6.jpeg", "to": "/projects/l6"}
 ]
