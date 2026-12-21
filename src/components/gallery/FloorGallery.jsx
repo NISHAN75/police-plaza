@@ -18,7 +18,7 @@ export default function FloorGallery() {
           </h2>
         </div>
 
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
           {floorLinks.map((floor) => (
             <li key={floor.id}>
               <Link

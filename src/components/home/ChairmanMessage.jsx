@@ -7,7 +7,7 @@ const chairman = {
   name: "S K Badal",
   role: "Management & Administration",
   title: "Chairman, Police Plaza",
-  photo: "/images/chairman/chairman.jpg",
+  photo: "/images/about/about-img.jpg",
   quote:
     "Police Plaza is more than a building – it’s a vision to create a vibrant commercial community in our city. We are committed to delivering excellence, creating value and contributing to a better, brighter future for all.",
 };

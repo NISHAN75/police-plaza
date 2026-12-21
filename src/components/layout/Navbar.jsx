@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { Building2, ChevronDown, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
@@ -77,7 +78,7 @@ function ProjectMenu({ onNavigate }) {
         aria-expanded={open}
         aria-controls="desktop-project-menu"
         onClick={() => setOpen(true)}
-        className={`inline-flex h-full items-center gap-1.5 rounded-sm text-sm font-medium transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-navy ${
+        className={`inline-flex items-center gap-1.5 rounded-sm text-sm font-medium transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-navy ${
           isProjectActive ? activeLinkClass : "text-white"
         }`}
       >
@@ -151,35 +152,35 @@ function MobileMenu({ onClose }) {
                   className={`transition-transform duration-200 ${projectsOpen ? "rotate-180" : ""}`}
                 />
               </button>
-                <AnimatePresence initial={false}>
-                  {projectsOpen && (
-                    <motion.div
-                      id="mobile-project-menu"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="ml-3 border-l border-gold/40 py-1 pl-3">
-                        {floorLinks.map(({ label, to }) => (
-                          <NavLink
-                            key={to}
-                            to={to}
-                            onClick={onClose}
-                            className={({ isActive }) =>
-                              `block rounded-sm px-3 py-3 text-sm transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                                isActive ? "text-gold" : "text-white/80"
-                              }`
-                            }
-                          >
-                            {label}
-                          </NavLink>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+              <AnimatePresence initial={false}>
+                {projectsOpen && (
+                  <motion.div
+                    id="mobile-project-menu"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="ml-3 border-l border-gold/40 py-1 pl-3">
+                      {floorLinks.map(({ label, to }) => (
+                        <NavLink
+                          key={to}
+                          to={to}
+                          onClick={onClose}
+                          className={({ isActive }) =>
+                            `block rounded-sm px-3 py-3 text-sm transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                              isActive ? "text-gold" : "text-white/80"
+                            }`
+                          }
+                        >
+                          {label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           ) : (
             <NavLink
@@ -217,6 +218,7 @@ function MobileMenu({ onClose }) {
 }
 
 export default function Navbar() {
+  const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
@@ -248,6 +250,7 @@ export default function Navbar() {
     if (!menuOpen) return undefined;
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lenis?.stop();
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -259,9 +262,10 @@ export default function Navbar() {
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = originalOverflow;
+      lenis?.start();
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [menuOpen, closeMenu]);
+  }, [menuOpen, closeMenu, lenis]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -368,11 +372,12 @@ export default function Navbar() {
             <motion.div
               ref={drawerRef}
               id="mobile-navigation-drawer"
+              data-lenis-prevent
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "tween", duration: 0.24 }}
-              className="fixed inset-y-[76px] right-0 z-40 w-full max-w-sm overflow-y-auto bg-navy shadow-2xl lg:hidden"
+              className="fixed bottom-0 right-0 top-[76px] z-40 w-full max-w-sm overflow-y-auto bg-navy shadow-2xl lg:hidden"
             >
               <MobileMenu onClose={closeMenu} />
             </motion.div>

@@ -1,3 +1,6 @@
+import gallery from "./gallery.json";
+
+
 export const navLinks = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
@@ -7,6 +10,8 @@ export const navLinks = [
 ];
 
 export const floorLinks = [
+  { id: "lgf", label: "LGF – Lower Ground Floor", to: "/projects/lgf", name: "Lower Ground Floor" },
+  { id: "gf", label: "GF – Ground Floor", to: "/projects/gf", name: "Ground Floor" },
   { id: "l1", label: "L1 – Floor Plan", to: "/projects/l1", name: "Floor Plan" },
   { id: "l2", label: "L2 – Commercial Floor", to: "/projects/l2", name: "Commercial Floor" },
   { id: "l3", label: "L3 – Shopping Floor", to: "/projects/l3", name: "Shopping Floor" },
@@ -15,23 +20,70 @@ export const floorLinks = [
   { id: "l6", label: "L6 – Floor Plan", to: "/projects/l6", name: "Floor Plan" },
 ];
 
-export const phone = "+880 1234 567890";
-export const email = "info@policeplaza.com";
-export const address = "Your Office Address Here, Chattogram, Bangladesh";
-export const officeHours = "Mon – Sat, 9AM – 6PM";
-export const mapEmbedUrl =
-  "https://maps.google.com/maps?q=Chattogram%2C%20Bangladesh&z=14&output=embed";
-export const directionsUrl =
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-export const officeSchedule = [
-  { days: "Monday – Saturday", hours: "9:00 AM – 6:00 PM" },
-  { days: "Sunday", hours: "Closed" },
+// Phone Numbers
+export const phoneNumbers = [
+  "01352-392679",
+  "0195-628515",
+  "01352-392681",
 ];
+
+// Email Addresses
+export const emailAddresses = [
+  "info@ppsm-bd.com",
+  "pp.sreenagar@gmail.com",
+];
+
+// Office Addresses
+export const siteOfficeAddress =
+  "Sreenagar Bazar, Munshigonj, Bangladesh";
+
+export const corporateOfficeAddress =
+  "Minar Plaza (2nd Floor), 8 Wiseghat, Kotwali, Dhaka-1100, Bangladesh";
+
+// Backward-compatible primary contact values
+export const phone = phoneNumbers[0] || "";
+export const email = emailAddresses[0] || "";
+export const address = siteOfficeAddress;
+
+// Office Hours
+export const officeHours = "7:00 AM – 8:00 PM";
+
+export const officeSchedule = [
+  { days: "Every Day", hours: "7:00 AM – 8:00 PM" },
+];
+
+// Google Maps
+export const mapEmbedUrl =
+  "https://maps.google.com/maps?q=Sreenagar%20Bazar%2C%20Munshigonj%2C%20Bangladesh&z=14&output=embed";
+
+export const directionsUrl =
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteOfficeAddress)}`;
+
+// Website Information
 export const copyrightYear = 2026;
+
 export const tagline = "Building a Better Tomorrow Together.";
 
+// Social Media
 export const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/" },
   { label: "YouTube", href: "https://www.youtube.com/" },
 ];
+
+// Gallery (data ache gallery.json file-e)
+export const galleryItems = gallery.map((item) =>
+  item.type === "video"
+    ? {
+        ...item,
+        src: `https://drive.google.com/thumbnail?id=${item.id}&sz=w1600`,
+        video: `https://drive.google.com/file/d/${item.id}/preview`,
+      }
+    : item,
+);
+
+// Home page-e dekhabe: "home": true wala 1 ta video ar prothom 4 ta chobi
+export const homeVideo = galleryItems.find((item) => item.type === "video" && item.home);
+export const homePhotos = galleryItems
+  .filter((item) => item.type === "image" && item.home)
+  .slice(0, 4);

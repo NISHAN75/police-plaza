@@ -1,22 +1,32 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useLenis } from "lenis/react";
+import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import Container from "../ui/Container.jsx";
 
 const big = "col-span-2 row-span-2 md:col-span-6";
 const small = "md:col-span-3";
-const wide = "md:col-span-4";
 
-// Chobi add/change korte hole shudhu ei list ta edit koro
+
+const driveVideo = (id, alt, size) => ({
+  type: "video",
+  alt,
+  size,
+  src: `https://drive.google.com/thumbnail?id=${id}&sz=w1600`,
+  video: `https://drive.google.com/file/d/${id}/preview`, // 
+});
+
+
 const photos = [
-  { src: "/images/gallery/g1.jpg", alt: "Police Plaza building front", size: big },
+  driveVideo("1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ", "Police Plaza Sreenagar video", big),
+  { src: "/images/gallery/g1.jpg", alt: "Police Plaza building front", size: small },
   { src: "/images/gallery/g2.jpg", alt: "Shopping atrium", size: small },
   { src: "/images/gallery/g3.jpg", alt: "Event hall", size: small },
   { src: "/images/gallery/g4.jpg", alt: "Reception lobby", size: small },
   { src: "/images/gallery/g5.jpg", alt: "Glass corridor", size: small },
-  { src: "/images/gallery/g6.jpg", alt: "Busy shopping floor", size: wide },
-  { src: "/images/gallery/g7.jpg", alt: "Building at night", size: wide },
-  { src: "/images/gallery/g8.jpg", alt: "Lounge area", size: `col-span-2 ${wide}` },
+  { src: "/images/gallery/g6.jpg", alt: "Busy shopping floor", size: small },
+  { src: "/images/gallery/g7.jpg", alt: "Building at night", size: small },
+  { src: "/images/gallery/g8.jpg", alt: "Lounge area", size: small },
 ];
 
 function showFallback(event) {
@@ -28,7 +38,8 @@ const arrowClass =
   "absolute top-1/2 -translate-y-1/2 rounded-full border border-gold-border bg-navy/80 p-2 text-white transition hover:bg-gold hover:text-navy";
 
 export default function PhotoGrid() {
-  const [active, setActive] = useState(null); // kon chobi khola ache
+  const lenis = useLenis();
+  const [active, setActive] = useState(null); 
   const isOpen = active !== null;
 
   const move = (step) =>
@@ -44,14 +55,16 @@ export default function PhotoGrid() {
     };
 
     const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden"; // popup khola thakle page scroll bondho
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
     window.addEventListener("keydown", onKey);
 
     return () => {
       document.body.style.overflow = oldOverflow;
+      lenis?.start();
       window.removeEventListener("keydown", onKey);
     };
-  }, [isOpen]);
+  }, [isOpen, lenis]);
 
   return (
     <section className="bg-cream py-10">
@@ -67,8 +80,8 @@ export default function PhotoGrid() {
               key={photo.src}
               type="button"
               onClick={() => setActive(index)}
-              aria-label={`Open photo: ${photo.alt}`}
-              className={`group overflow-hidden rounded-md ${photo.size}`}
+              aria-label={`${photo.type === "video" ? "Play video" : "Open photo"}: ${photo.alt}`}
+              className={`group relative overflow-hidden rounded-md ${photo.size}`}
             >
               <img
                 src={photo.src}
@@ -76,6 +89,13 @@ export default function PhotoGrid() {
                 alt={photo.alt}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
+              {photo.type === "video" && (
+                <span className="absolute inset-0 flex items-center justify-center bg-navy-darker/30">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold bg-cream text-navy transition group-hover:scale-110">
+                    <Play aria-hidden="true" size={24} fill="currentColor" />
+                  </span>
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -94,16 +114,32 @@ export default function PhotoGrid() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-darker/95 p-4"
           >
-            <motion.img
-              key={photos[active].src}
-              src={photos[active].src}
-              onError={showFallback}
-              alt={photos[active].alt}
-              onClick={(event) => event.stopPropagation()}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="max-h-[80vh] w-full max-w-5xl rounded-md object-contain"
-            />
+            {photos[active].type === "video" ? (
+              <div
+                key={photos[active].video}
+                onClick={(event) => event.stopPropagation()}
+                className="mx-10 aspect-video w-full max-w-[min(64rem,140vh)] sm:mx-14"
+              >
+                <iframe
+                  src={photos[active].video}
+                  title={photos[active].alt}
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  className="h-full w-full rounded-md border-0 bg-black"
+                />
+              </div>
+            ) : (
+              <motion.img
+                key={photos[active].src}
+                src={photos[active].src}
+                onError={showFallback}
+                alt={photos[active].alt}
+                onClick={(event) => event.stopPropagation()}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="max-h-[80vh] w-full max-w-5xl rounded-md object-contain"
+              />
+            )}
 
             <button
               type="button"

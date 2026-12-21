@@ -1,0 +1,15 @@
+[
+  {"type": "video", "title": "Police Plaza Sreenagar", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ", "duration": "", "home": true},
+  {"type": "image", "title": "Shopping Floor Atrium", "src": "/images/home-gallery/atrium.jpg", "to": "/projects/l3", "home": true},
+  {"type": "image", "title": "Business Floor Lobby", "src": "/images/home-gallery/lobby.jpg", "to": "/projects/l4", "home": true},
+  {"type": "image", "title": "Lifestyle Terrace Lounge", "src": "/images/home-gallery/terrace.jpg", "to": "/projects/l5", "home": true},
+  {"type": "image", "title": "Evening Plaza Facade", "src": "/images/home-gallery/facade.jpg", "to": "/gallery", "home": true},
+  {"type": "image", "title": "Police Plaza building front", "src": "/images/gallery/g1.jpg"},
+  {"type": "image", "title": "Shopping atrium", "src": "/images/gallery/g2.jpg"},
+  {"type": "image", "title": "Event hall", "src": "/images/gallery/g3.jpg"},
+  {"type": "image", "title": "Reception lobby", "src": "/images/gallery/g4.jpg"},
+  {"type": "image", "title": "Glass corridor", "src": "/images/gallery/g5.jpg"},
+  {"type": "image", "title": "Busy shopping floor", "src": "/images/gallery/g6.jpg"},
+  {"type": "image", "title": "Building at night", "src": "/images/gallery/g7.jpg"},
+  {"type": "image", "title": "Lounge area", "src": "/images/gallery/g8.jpg"}
+]

@@ -37,7 +37,9 @@ export default function FloorPage() {
           {floor.name}
         </h1>
         <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-          Level {floor.id.slice(1)}
+          {floor.id.startsWith("l") && floor.id !== "lgf"
+            ? `Level ${floor.id.slice(1)}`
+            : floor.name}
         </p>
       </section>
 
@@ -83,7 +85,7 @@ export default function FloorPage() {
             Remaining <span className="text-gold">Projects</span>
           </LineHeading>
 
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
             {others.map((item) => (
               <li
                 key={item.id}

@@ -1,3 +1,4 @@
+
 import emailjs from "@emailjs/browser";
 import {
   ArrowRight,
@@ -13,13 +14,14 @@ import CTASection from "../components/ui/CTASection.jsx";
 import Container from "../components/ui/Container.jsx";
 import PageHero from "../components/ui/PageHero.jsx";
 import {
-  address,
+  corporateOfficeAddress,
   directionsUrl,
-  email,
+  emailAddresses,
   mapEmbedUrl,
   officeHours,
   officeSchedule,
-  phone,
+  phoneNumbers,
+  siteOfficeAddress,
 } from "../data/siteData.js";
 
 const initialForm = {
@@ -34,21 +36,34 @@ const contactCards = [
   {
     title: "Phone Number",
     description: "Get in touch with us",
-    value: phone,
-    href: `tel:${phone.replace(/[^\d+]/g, "")}`,
+    items: phoneNumbers.map((number) => ({
+      value: number,
+      href: `tel:${number.replace(/[^\d+]/g, "")}`,
+    })),
     Icon: Phone,
   },
   {
     title: "Email Address",
     description: "Drop us an email",
-    value: email,
-    href: `mailto:${email}`,
+    items: emailAddresses.map((address) => ({
+      value: address,
+      href: `mailto:${address}`,
+    })),
     Icon: Mail,
   },
   {
     title: "Office Address",
     description: "Visit our office",
-    value: address,
+    items: [
+      {
+        label: "Site Office",
+        value: siteOfficeAddress,
+      },
+      {
+        label: "Corporate Office",
+        value: corporateOfficeAddress,
+      },
+    ],
     Icon: MapPin,
   },
   {
@@ -64,18 +79,23 @@ function getFieldError(field, value) {
   if (field === "fullName" && !trimmedValue) {
     return "Please enter your full name.";
   }
+
   if (field === "email") {
     if (!trimmedValue) return "Please enter your email address.";
+
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedValue)) {
       return "Please enter a valid email address.";
     }
   }
+
   if (field === "phone" && trimmedValue) {
     const compactNumber = trimmedValue.replace(/[^\d+]/g, "");
+
     if (!/^(?:(?:\+?880)?0?)1\d{9}$/.test(compactNumber)) {
       return "Enter a valid phone number, with or without the +880 prefix.";
     }
   }
+
   if (field === "message" && !trimmedValue) {
     return "Please enter a message.";
   }
@@ -83,7 +103,14 @@ function getFieldError(field, value) {
   return "";
 }
 
-function ContactField({ id, label, required, error, className = "", children }) {
+function ContactField({
+  id,
+  label,
+  required,
+  error,
+  className = "",
+  children,
+}) {
   return (
     <div className={className}>
       <label
@@ -98,7 +125,9 @@ function ContactField({ id, label, required, error, className = "", children }) 
           </>
         )}
       </label>
+
       {children}
+
       {error && (
         <p id={`${id}-error`} className="mt-1.5 text-sm text-red-700">
           {error}
@@ -121,40 +150,56 @@ export default function Contact() {
 
   const updateField = (event) => {
     const { name, value } = event.target;
-    setFormData((current) => ({ ...current, [name]: value }));
+
+    setFormData((current) => ({
+      ...current,
+      [name]: value,
+    }));
+
     setSubmitted(false);
     setSubmitError("");
+
     setErrors((current) => {
       if (!current[name]) return current;
+
       const next = { ...current };
       delete next[name];
+
       return next;
     });
   };
 
   const validateForm = () => {
     const nextErrors = {};
+
     for (const field of ["fullName", "email", "phone", "message"]) {
       const error = getFieldError(field, formData[field]);
+
       if (error) nextErrors[field] = error;
     }
+
     return nextErrors;
   };
 
   const handleBlur = (event) => {
     const { name, value } = event.target;
     const error = getFieldError(name, value);
+
     setErrors((current) => {
       const next = { ...current };
+
       if (error) next[name] = error;
       else delete next[name];
+
       return next;
     });
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
     const nextErrors = validateForm();
+
     setErrors(nextErrors);
     setSubmitted(false);
     setSubmitError("");
@@ -178,7 +223,9 @@ export default function Contact() {
             timeStyle: "short",
           }),
         },
-        { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY }
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
       );
 
       setSubmitted(true);
@@ -186,6 +233,7 @@ export default function Contact() {
       setErrors({});
     } catch (error) {
       console.error("EmailJS error:", error);
+
       setSubmitError(
         "Sorry, your message could not be sent. Please try again or contact us by phone."
       );
@@ -205,40 +253,57 @@ export default function Contact() {
         compact
       />
 
-      <section aria-label="Contact information" className="bg-cream py-8 md:py-10">
+      <section
+        aria-label="Contact information"
+        className="bg-cream py-8 md:py-10"
+      >
         <Container>
           <div className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
-            {contactCards.map(({ title, description, value, href, Icon }) => (
-              <article
-                key={title}
-                className="flex min-h-40 flex-col items-center justify-center rounded-sm border border-gold-border bg-white/70 px-3 py-5 text-center sm:px-5"
-              >
-                <Icon
-                  aria-hidden="true"
-                  className="mb-3 h-6 w-6 text-gold-dark"
-                  strokeWidth={1.7}
-                />
-                <h2 className="font-heading text-base font-semibold text-navy sm:text-lg">
-                  {title}
-                </h2>
-                <p className="mt-1 text-xs leading-5 text-text-muted sm:text-sm">
-                  {description}
-                </p>
-                {value &&
-                  (href ? (
-                    <a
-                      href={href}
-                      className="mt-1 break-words text-xs font-medium text-navy underline decoration-gold/60 underline-offset-2 hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm"
-                    >
-                      {value}
-                    </a>
-                  ) : (
-                    <p className="mt-1 max-w-full text-xs leading-5 text-navy sm:text-sm">
-                      {value}
-                    </p>
+            {contactCards.map(
+              ({ title, description, items, Icon }) => (
+                <article
+                  key={title}
+                  className="flex min-h-40 flex-col items-center justify-center rounded-sm border border-gold-border bg-white/70 px-3 py-5 text-center sm:px-5"
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="mb-3 h-6 w-6 text-gold-dark"
+                    strokeWidth={1.7}
+                  />
+
+                  <h2 className="font-heading text-base font-semibold text-navy sm:text-lg">
+                    {title}
+                  </h2>
+
+                  <p className="mt-1 text-xs leading-5 text-text-muted sm:text-sm">
+                    {description}
+                  </p>
+
+                  {items?.map((item) => (
+                    <div key={item.value} className="mt-1 max-w-full">
+                      {item.label && (
+                        <p className="text-xs font-semibold text-navy">
+                          {item.label}
+                        </p>
+                      )}
+
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className="break-words text-xs font-medium text-navy underline decoration-gold/60 underline-offset-2 hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <p className="max-w-full break-words text-xs leading-5 text-navy sm:text-sm">
+                          {item.value}
+                        </p>
+                      )}
+                    </div>
                   ))}
-              </article>
-            ))}
+                </article>
+              )
+            )}
           </div>
         </Container>
       </section>
@@ -269,9 +334,11 @@ export default function Contact() {
               <span className="h-px w-8 bg-gold" aria-hidden="true" />
               Send Us a Message
             </p>
+
             <h2 className="font-heading text-3xl font-semibold text-navy sm:text-4xl">
               Get in Touch
             </h2>
+
             <p className="mt-3 max-w-xl text-sm leading-6 text-text-muted">
               Have a question, suggestion, or business inquiry? Fill out the form
               below and we&apos;ll get back to you as soon as possible.
@@ -302,7 +369,9 @@ export default function Contact() {
                     required
                     aria-invalid={Boolean(errors.fullName)}
                     aria-describedby={
-                      errors.fullName ? "contact-full-name-error" : undefined
+                      errors.fullName
+                        ? "contact-full-name-error"
+                        : undefined
                     }
                     className={`${inputClass} ${
                       errors.fullName
@@ -329,7 +398,9 @@ export default function Contact() {
                     onBlur={handleBlur}
                     required
                     aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? "contact-email-error" : undefined}
+                    aria-describedby={
+                      errors.email ? "contact-email-error" : undefined
+                    }
                     className={`${inputClass} ${
                       errors.email
                         ? "border-red-600 focus:border-red-600 focus:ring-red-200"
@@ -353,7 +424,9 @@ export default function Contact() {
                     onChange={updateField}
                     onBlur={handleBlur}
                     aria-invalid={Boolean(errors.phone)}
-                    aria-describedby={errors.phone ? "contact-phone-error" : undefined}
+                    aria-describedby={
+                      errors.phone ? "contact-phone-error" : undefined
+                    }
                     className={`${inputClass} ${
                       errors.phone
                         ? "border-red-600 focus:border-red-600 focus:ring-red-200"
@@ -445,7 +518,7 @@ export default function Contact() {
         <Container className="grid gap-10 lg:grid-cols-[1.15fr_0.9fr_0.85fr] lg:gap-9">
           <div className="min-h-[280px] overflow-hidden rounded-sm border border-gold-border bg-white">
             <iframe
-              title="Map showing Chattogram, Bangladesh"
+              title="Map showing Sreenagar Bazar, Munshigonj"
               src={mapEmbedUrl}
               className="h-full min-h-[280px] w-full border-0"
               loading="lazy"
@@ -458,19 +531,42 @@ export default function Contact() {
               <span className="h-px w-8 bg-gold" aria-hidden="true" />
               Our Location
             </p>
+
             <h2 className="font-heading text-3xl font-semibold text-navy">
               Find Us Here
             </h2>
+
             <p className="mt-3 text-sm leading-6 text-text-muted">
-              Visit our office for more information or get directions.
+              Visit our offices for more information or get directions.
             </p>
+
             <div className="mt-5 flex items-start gap-3">
               <MapPin
                 aria-hidden="true"
                 className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark"
               />
-              <p className="text-sm leading-6 text-navy">{address}</p>
+
+              <div className="space-y-4">
+                <div>
+                  <p className="text-sm font-semibold text-navy">
+                    Site Office
+                  </p>
+                  <p className="text-sm leading-6 text-navy">
+                    {siteOfficeAddress}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-sm font-semibold text-navy">
+                    Corporate Office
+                  </p>
+                  <p className="text-sm leading-6 text-navy">
+                    {corporateOfficeAddress}
+                  </p>
+                </div>
+              </div>
             </div>
+
             <a
               href={directionsUrl}
               target="_blank"
@@ -486,14 +582,20 @@ export default function Contact() {
               <span className="h-px w-8 bg-gold" aria-hidden="true" />
               Office Hours
             </p>
+
             <h2 className="font-heading text-3xl font-semibold text-navy">
               Our Hours
             </h2>
+
             <p className="mt-3 text-sm leading-6 text-text-muted">
               We are open during the following hours:
             </p>
+
             <table className="mt-5 w-full border-collapse text-sm">
-              <caption className="sr-only">Weekly office opening hours</caption>
+              <caption className="sr-only">
+                Weekly office opening hours
+              </caption>
+
               <tbody>
                 {officeSchedule.map(({ days, hours }, index) => (
                   <tr
@@ -510,7 +612,10 @@ export default function Contact() {
                     >
                       {days}
                     </th>
-                    <td className="py-3 text-right text-text-muted">{hours}</td>
+
+                    <td className="py-3 text-right text-text-muted">
+                      {hours}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -524,9 +629,17 @@ export default function Contact() {
         title="Let's Build Something"
         highlight="Great Together."
         buttonLabel="Call Us"
-        buttonHref={`tel:${phone.replace(/[^\d+]/g, "")}`}
+        buttonHref={
+          phoneNumbers[0]
+            ? `tel:${phoneNumbers[0].replace(/[^\d+]/g, "")}`
+            : "tel:"
+        }
         secondaryButtonLabel="Email Us"
-        secondaryButtonHref={`mailto:${email}`}
+        secondaryButtonHref={
+          emailAddresses[0]
+            ? `mailto:${emailAddresses[0]}`
+            : "mailto:"
+        }
       />
     </>
   );
