@@ -1,0 +1,10 @@
+{
+  "lgf": { "title": "Lower Ground Floor", "image": "/images/gallery/level-3.jpeg" },
+  "gf": { "title": "Ground Floor", "image": "/images/gallery/level-2.jpeg" },
+  "l1": { "title": "Level 1", "image": "/images/gallery/level-1.jpeg" },
+  "l2": { "title": "Level 2", "image": "/images/gallery/level-2.jpeg" },
+  "l3": { "title": "Shopping Floor", "image": "/images/gallery/shopping-floor.jpeg" },
+  "l4": { "title": "Business Floor", "image": "/images/gallery/business-floor.jpeg" },
+  "l5": { "title": "Lifestyle Floor", "image": "/images/gallery/lifestyle-floor.jpeg" },
+  "l6": { "title": "Level 6", "image": "/images/gallery/level-6.jpeg" }
+}

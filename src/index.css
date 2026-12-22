@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Color change korte hole shudhu ei RGB value gulo change koro */
+  --rgb-navy: 11 31 58;
+  --rgb-navy-darker: 7 20 40;
+  --rgb-navy-lighter: 18 49 92;
+  --rgb-gold: 201 162 77;
+  --rgb-gold-light: 230 194 122;
+  --rgb-gold-dark: 168 129 47;
+  --rgb-cream: 250 247 240;
+  --rgb-muted: 91 101 117;
+  --rgb-white: 255 255 255;
+
+  --color-navy: rgb(var(--rgb-navy));
+  --color-navy-darker: rgb(var(--rgb-navy-darker));
+  --color-navy-lighter: rgb(var(--rgb-navy-lighter));
+  --color-gold: rgb(var(--rgb-gold));
+  --color-gold-light: rgb(var(--rgb-gold-light));
+  --color-gold-dark: rgb(var(--rgb-gold-dark));
+  --color-cream: rgb(var(--rgb-cream));
+  --color-text-dark: var(--color-navy);
+  --color-text-muted: rgb(var(--rgb-muted));
+  --color-text-light: rgb(var(--rgb-white));
+  --color-border: rgb(var(--rgb-gold) / 0.35);
+  --gradient-gold: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  color: var(--color-text-dark);
+  background: var(--color-cream);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-cream);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: var(--color-navy-darker);
+  background: var(--color-gold-light);
+}
+
+.os-theme-police {
+  --os-size: 10px;
+  --os-padding-perpendicular: 2px;
+  --os-handle-border-radius: 10px;
+  --os-handle-bg: rgb(var(--rgb-gold) / 0.7);
+  --os-handle-bg-hover: rgb(var(--rgb-gold));
+  --os-handle-bg-active: rgb(var(--rgb-gold-dark));
+}
