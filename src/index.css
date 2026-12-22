@@ -61,3 +61,12 @@ a {
   color: var(--color-navy-darker);
   background: var(--color-gold-light);
 }
+
+.os-theme-police {
+  --os-size: 10px;
+  --os-padding-perpendicular: 2px;
+  --os-handle-border-radius: 10px;
+  --os-handle-bg: rgb(var(--rgb-gold) / 0.7);
+  --os-handle-bg-hover: rgb(var(--rgb-gold));
+  --os-handle-bg-active: rgb(var(--rgb-gold-dark));
+}

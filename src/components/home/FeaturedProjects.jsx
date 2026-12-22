@@ -12,14 +12,14 @@ export default function FeaturedProjects() {
           Featured <span className="text-gold">Projects</span>
         </LineHeading>
 
-        <ul className="grid grid-cols-3 gap-3 md:grid-cols-3 lg:grid-cols-6">
+        <ul className="grid grid-cols-3 gap-3 md:grid-cols-3 lg:grid-cols-4">
           {floorLinks.map((floor) => (
             <li
               key={floor.id}
               className="flex flex-col rounded-md border border-gold-border bg-cream p-2 text-center shadow-md shadow-gold/10 transition hover:-translate-y-1 hover:shadow-lg"
             >
               <img
-                src={`/images/floors/${floor.id}.jpg`}
+                src={floor.image}
                 onError={(event) => {
                   event.currentTarget.onerror = null;
                   event.currentTarget.src = "/images/building-2.svg";
