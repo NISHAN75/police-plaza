@@ -3,9 +3,9 @@ import { useState } from "react";
 import Container from "../ui/Container.jsx";
 import Lightbox from "./Lightbox.jsx";
 
-const big = "col-span-2 row-span-2 md:col-span-6"; // video
-const small = "md:col-span-3"; // chobi
-const single = "col-span-2 row-span-2 md:col-span-12"; // ektai item thakle
+const big = "col-span-2 row-span-2 md:col-span-6";
+const small = "md:col-span-3"; 
+const single = "col-span-2 row-span-2 md:col-span-12"; 
 
 function showFallback(event) {
   event.currentTarget.onerror = null;
@@ -13,7 +13,7 @@ function showFallback(event) {
 }
 
 export default function PhotoGrid({ items: photos }) {
-  const [active, setActive] = useState(null); // kon chobi khola ache
+  const [active, setActive] = useState(null);
 
   return (
     <section className="bg-cream py-10">
