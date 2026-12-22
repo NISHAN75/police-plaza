@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="800" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12315C"/>
+      <stop offset="1" stop-color="#071428"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="1000" y1="200" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9A24D" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#12315C"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <circle cx="1280" cy="170" r="95" fill="#E6C27A" fill-opacity=".12"/>
+  <path fill="#071428" d="M0 795h1600v205H0z"/>
+  <path fill="url(#glass)" stroke="#E6C27A" stroke-opacity=".6" stroke-width="3" d="M775 270h520v525H775z"/>
+  <path stroke="#E6C27A" stroke-opacity=".45" stroke-width="3" d="M835 270v525m75-525v525m75-525v525m75-525v525m75-525v525m75-450h-360m360 90h-360m360 90h-360m360 90h-360m360 90h-360"/>
+  <path fill="#0B1F3A" stroke="#E6C27A" stroke-opacity=".5" stroke-width="3" d="M400 460h300v335H400z"/>
+  <path stroke="#E6C27A" stroke-opacity=".35" stroke-width="3" d="M450 460v335m70-335v335m70-335v335m70-335v335m-260-265h300m-300 85h300m-300 85h300"/>
+  <path stroke="#C9A24D" stroke-opacity=".45" stroke-width="3" d="M0 795h1600"/>
+</svg>
