@@ -1,5 +1,6 @@
-import gallery from "./gallery.json";
 
+import gallery from "./gallery.json";
+import { videoLinks } from "./video.js";
 
 export const navLinks = [
   { label: "Home", to: "/" },
@@ -72,19 +73,22 @@ export const socialLinks = [
   { label: "YouTube", href: "https://www.youtube.com/" },
 ];
 
-// Gallery (data ache gallery.json file-e)
+// Gallery data
 export const galleryItems = gallery.map((item) =>
   item.type === "video"
     ? {
         ...item,
-        src: `https://drive.google.com/thumbnail?id=${item.id}&sz=w1600`,
-        video: `https://drive.google.com/file/d/${item.id}/preview`,
+        ...videoLinks(item.link || item.id),
       }
     : item,
 );
 
-// Home page-e dekhabe: "home": true wala 1 ta video ar prothom 4 ta chobi
-export const homeVideo = galleryItems.find((item) => item.type === "video" && item.home);
+// Home page featured video
+export const homeVideo = galleryItems.find(
+  (item) => item.type === "video" && item.home,
+);
+
+// Home page featured photos
 export const homePhotos = galleryItems
   .filter((item) => item.type === "image" && item.home)
   .slice(0, 4);

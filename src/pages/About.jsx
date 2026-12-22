@@ -1,7 +1,6 @@
 import { Building2, Gem, Handshake, MapPin } from "lucide-react";
 import VisionMission from "../components/about/VisionMission.jsx";
 import AboutSection from "../components/home/AboutSection.jsx";
-import ChairmanMessage from "../components/home/ChairmanMessage.jsx";
 import WhyPolicePlaza from "../components/home/WhyPolicePlaza.jsx";
 import CTASection from "../components/ui/CTASection.jsx";
 import PageHero from "../components/ui/PageHero.jsx";
@@ -26,7 +25,7 @@ export default function About() {
       />
       <AboutSection eyebrow="Who We Are" slanted={false} buttonTo="/gallery" />
       <VisionMission />
-      <ChairmanMessage headingClass="uppercase text-gold-dark" />
+      {/* <ChairmanMessage headingClass="uppercase text-gold-dark" /> */}
       <WhyPolicePlaza
         heading={<span className="uppercase text-gold-dark">Why Choose Us</span>}
         reasons={aboutReasons}

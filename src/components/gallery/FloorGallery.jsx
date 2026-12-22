@@ -24,7 +24,9 @@ export default function FloorGallery({ exclude, heading = "Explore Each Floor" }
             .filter(({ id }) => id !== exclude)
             .map((floor) => {
               const title = cards[floor.id]?.title || floor.name;
+
               // Chobi na dile apatoto video-r thumbnail dekhabe
+
               const image = cards[floor.id]?.image || homeVideo?.src;
 
               return (
