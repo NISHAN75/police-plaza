@@ -1,13 +1,13 @@
-import { useLenis } from "lenis/react";
-import { Play, Video, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Play, Video } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { homeVideo as film, homePhotos as photos } from "../../data/siteData.js";
+import { useSheetVideos } from "../../data/sheetVideos.js";
+import { homeVideo as defaultFilm, homePhotos as photos } from "../../data/siteData.js";
 import Button from "../ui/Button.jsx";
 import Container from "../ui/Container.jsx";
+import VideoModal from "../ui/VideoModal.jsx";
 import LineHeading from "./LineHeading.jsx";
 
-// Video ba chobi change korte hole shudhu ei data gulo edit koro
 function showFallback(event) {
   event.currentTarget.onerror = null;
   event.currentTarget.src = "/images/building-1.svg";
@@ -17,26 +17,8 @@ const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
 
 export default function ProjectGallery() {
-  const lenis = useLenis();
+  const film = useSheetVideos().home?.[0] ?? defaultFilm;
   const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    if (!playing) return undefined;
-
-    const onKey = (event) => {
-      if (event.key === "Escape") setPlaying(false);
-    };
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    lenis?.stop();
-    window.addEventListener("keydown", onKey);
-
-    return () => {
-      document.body.style.overflow = oldOverflow;
-      lenis?.start();
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [playing, lenis]);
 
   return (
     <section className="bg-cream py-8">
@@ -106,37 +88,8 @@ export default function ProjectGallery() {
         </div>
       </Container>
 
-      {/* Video popup */}
       {playing && film && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={film.title}
-          onClick={() => setPlaying(false)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-darker/95 p-4"
-        >
-          <div
-            onClick={(event) => event.stopPropagation()}
-            className="aspect-video w-full max-w-[min(64rem,140vh)]"
-          >
-            <iframe
-              src={film.video}
-              title={film.title}
-              allow="autoplay; fullscreen"
-              allowFullScreen
-              className="h-full w-full rounded-md border-0 bg-black"
-            />
-          </div>
-          <button
-            type="button"
-            autoFocus
-            aria-label="Close video"
-            onClick={() => setPlaying(false)}
-            className="absolute right-4 top-4 rounded-full border border-gold-border p-2 text-white hover:bg-gold hover:text-navy"
-          >
-            <X size={22} />
-          </button>
-        </div>
+        <VideoModal video={film.video} title={film.title} onClose={() => setPlaying(false)} />
       )}
     </section>
   );

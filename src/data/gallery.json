@@ -1,5 +1,5 @@
 [
-  {"type": "video", "title": "Police Plaza, Sreenagar, Munshiganj", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ", "duration": "", "home": true},
+  {"type": "video", "title": "Police Plaza, Sreenagar, Munshiganj", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view", "duration": "", "home": true},
   {"type": "image", "title": "Ground Floor", "src": "/images/gallery/ground-floor.jpeg", "to": "/projects/gf", "home": true},
   {"type": "image", "title": "Shopping Floor", "src": "/images/gallery/level-3.jpeg", "to": "/projects/l3", "home": true},
   {"type": "image", "title": "Business Floor", "src": "/images/gallery/level-4.jpeg", "to": "/projects/l4", "home": true},

@@ -3,10 +3,13 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import FloorGallery from "../components/gallery/FloorGallery.jsx";
 import PhotoGrid from "../components/gallery/PhotoGrid.jsx";
 import floorMedia from "../data/floorGallery.json";
+import { useSheetVideos } from "../data/sheetVideos.js";
 import { floorLinks, homeVideo } from "../data/siteData.js";
+import { videoLinks } from "../data/video.js";
 
 export default function FloorGalleryPage() {
   const { floorId } = useParams();
+  const sheet = useSheetVideos();
   const floor = floorLinks.find(({ id }) => id === floorId);
 
   // Onno floor e gele page er upor theke shuru hobe
@@ -16,30 +19,20 @@ export default function FloorGalleryPage() {
 
   if (!floor) return <Navigate to="/not-found" replace />;
 
-  // floorGallery.json theke oi floor-er chobi/video
-  const media = (floorMedia[floor.id] || [{ type: "image", src: floor.image }]).map((item) => {
-    const title = item.title || floor.name;
-    if (item.type !== "video") return { ...item, title };
+  const media = floorMedia[floor.id] || [{ type: "image", src: floor.image }];
+  const photos = media
+    .filter((item) => item.type === "image")
+    .map((item) => ({ ...item, title: item.title || floor.name }));
 
-    // Ashol ID na boshale apatoto home page-er video cholbe
-    const id = item.id === "GOOGLE_DRIVE_VIDEO_ID" ? homeVideo?.id : item.id;
-    return {
-      ...item,
-      title,
-      src: item.src || `https://drive.google.com/thumbnail?id=${id}&sz=w1600`,
-      video: `https://drive.google.com/file/d/${id}/preview`,
-    };
-  });
+  // floorGallery.json-er video (YouTube ba Drive link)
+  const jsonVideos = media
+    .filter((item) => item.type === "video" && (item.link || item.id))
+    .map((item) => ({ type: "video", title: item.title || floor.name, ...videoLinks(item.link || item.id) }));
 
-  // Prothom video boro tile-e, tarpor baki shob chobi/video
-  const video = media.find((item) => item.type === "video") || homeVideo;
-  const rest = media.filter((item) => item !== video);
-  // 4 tar kom hole onno floor-er chobi diye dummy vorti
-  const dummy = floorLinks
-    .filter((f) => f.id !== floor.id)
-    .slice(0, Math.max(0, 4 - rest.length))
-    .map((f) => ({ type: "image", src: f.image, title: f.name }));
-  const items = [video, ...rest, ...dummy].filter(Boolean);
+  // Age Sheet-er video, na thakle JSON, seta-o na thakle home video
+  const home = sheet.home?.[0] ?? homeVideo;
+  const videos = sheet[floor.id] ?? (jsonVideos.length ? jsonVideos : home ? [home] : []);
+  const items = [...videos.slice(0, 1), ...photos, ...videos.slice(1)];
 
   return (
     <main className="bg-cream">

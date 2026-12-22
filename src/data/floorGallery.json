@@ -1,13 +1,13 @@
 {
   "lgf": [
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" },
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" },
     { "type": "image", "src": "/images/gallery/lower-ground-floor.jpeg" },
     { "type": "image", "src": "/images/gallery/lower-ground-floor.jpeg" },
     { "type": "image", "src": "/images/gallery/lower-ground-floor.jpeg" },
     { "type": "image", "src": "/images/gallery/lower-ground-floor.jpeg" },
     { "type": "image", "src": "/images/gallery/lower-ground-floor.jpeg" },
     { "type": "image", "src": "/images/gallery/lower-ground-floor.jpeg" },
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" },
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" },
     { "type": "image", "src": "/images/gallery/lower-ground-floor.jpeg" },
     { "type": "image", "src": "/images/gallery/lower-ground-floor.jpeg" },
     { "type": "image", "src": "/images/gallery/lower-ground-floor.jpeg" },
@@ -17,7 +17,7 @@
 
   ],
   "gf": [
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" },
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" },
     { "type": "image", "src": "/images/gallery/ground-floor.jpeg" },
     { "type": "image", "src": "/images/gallery/ground-floor.jpeg" },
     { "type": "image", "src": "/images/gallery/ground-floor.jpeg" },
@@ -29,7 +29,7 @@
     { "type": "image", "src": "/images/gallery/ground-floor.jpeg" }
   ],
   "l1": [
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" },
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
@@ -38,12 +38,12 @@
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" },
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" },
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-1.jpeg" },
@@ -55,7 +55,7 @@
     { "type": "image", "src": "/images/gallery/level-2-p-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-2-p-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-2-p-1.jpeg" },
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" },
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" },
     { "type": "image", "src": "/images/gallery/level-2-p-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-2-p-1.jpeg" },
     { "type": "image", "src": "/images/gallery/level-2-p-1.jpeg" }
@@ -68,7 +68,7 @@
     { "type": "image", "src": "/images/gallery/level-3.jpeg" },
     { "type": "image", "src": "/images/gallery/level-3.jpeg" },
     { "type": "image", "src": "/images/gallery/level-3.jpeg" },
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" }
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" }
   ],
   "l4": [
     { "type": "image", "src": "/images/gallery/level-4.jpeg" },
@@ -78,7 +78,7 @@
     { "type": "image", "src": "/images/gallery/level-4.jpeg" },
     { "type": "image", "src": "/images/gallery/level-4.jpeg" },
     { "type": "image", "src": "/images/gallery/level-4.jpeg" },
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" }
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" }
   ],
   "l5": [
     { "type": "image", "src": "/images/gallery/level-5.jpeg" },
@@ -88,7 +88,7 @@
     { "type": "image", "src": "/images/gallery/level-5.jpeg" },
     { "type": "image", "src": "/images/gallery/level-5.jpeg" },
     { "type": "image", "src": "/images/gallery/level-5.jpeg" },
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" }
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" }
   ],
   "l6": [
     { "type": "image", "src": "/images/gallery/level-6.jpeg" },
@@ -98,6 +98,6 @@
     { "type": "image", "src": "/images/gallery/level-6.jpeg" },
     { "type": "image", "src": "/images/gallery/level-6.jpeg" },
     { "type": "image", "src": "/images/gallery/level-6.jpeg" },
-    { "type": "video", "id": "1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ" }
+    { "type": "video", "link": "https://drive.google.com/file/d/1CPKRW8yu9LP7Uz9_cJPSc0f_T54xssOQ/view" }
   ]
 }

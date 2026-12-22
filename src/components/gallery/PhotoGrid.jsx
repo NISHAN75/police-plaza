@@ -26,7 +26,7 @@ export default function PhotoGrid({ items: photos }) {
         <div className="grid grid-flow-row-dense auto-rows-[130px] grid-cols-2 gap-2 md:auto-rows-[160px] md:grid-cols-12 lg:auto-rows-[190px]">
           {photos.map((photo, index) => (
             <button
-              key={photo.src}
+              key={`${photo.src}-${index}`}
               type="button"
               onClick={() => setActive(index)}
               aria-label={`${photo.type === "video" ? "Play video" : "Open photo"}: ${photo.title}`}
