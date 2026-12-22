@@ -1,3 +1,4 @@
+
 import FloorGallery from "../components/gallery/FloorGallery.jsx";
 import PhotoGrid from "../components/gallery/PhotoGrid.jsx";
 import CTASection from "../components/ui/CTASection.jsx";
@@ -6,10 +7,16 @@ import { useSheetVideos } from "../data/sheetVideos.js";
 import { galleryItems } from "../data/siteData.js";
 
 export default function Gallery() {
-  const { home } = useSheetVideos();
-  // Sheet-e "home" video thakle purono video-r bodole seta dekhabe
-  const items = home
-    ? [...home, ...galleryItems.filter((item) => item.type !== "video")]
+  const sheet = useSheetVideos();
+
+  // Sheet-e home video thakle seta first-e show korbe
+  const home = sheet.home || [];
+
+  const items = home.length
+    ? [
+        ...home,
+        ...galleryItems.filter((item) => item.type !== "video"),
+      ]
     : galleryItems;
 
   return (
@@ -22,8 +29,11 @@ export default function Gallery() {
         subtitle="Explore our spaces, architecture and experiences."
         image="/images/banner/banner-img-01.jpg"
       />
+
       <PhotoGrid items={items} />
+
       <FloorGallery />
+
       <CTASection
         title="Experience the Elegance of"
         highlight="Police Plaza, Sreenagar, Munshiganj."

@@ -1,11 +1,12 @@
+
 import { Play } from "lucide-react";
 import { useState } from "react";
 import Container from "../ui/Container.jsx";
 import Lightbox from "./Lightbox.jsx";
 
 const big = "col-span-2 row-span-2 md:col-span-6";
-const small = "md:col-span-3"; 
-const single = "col-span-2 row-span-2 md:col-span-12"; 
+const small = "md:col-span-3";
+const single = "col-span-2 row-span-2 md:col-span-12";
 
 function showFallback(event) {
   event.currentTarget.onerror = null;
@@ -30,18 +31,33 @@ export default function PhotoGrid({ items: photos }) {
               type="button"
               onClick={() => setActive(index)}
               aria-label={`${photo.type === "video" ? "Play video" : "Open photo"}: ${photo.title}`}
-              className={`group relative overflow-hidden rounded-md ${photos.length === 1 ? single : photo.type === "video" ? big : small}`}
+              className={`group relative overflow-hidden rounded-md ${
+                photos.length === 1
+                  ? single
+                  : photo.type === "video"
+                    ? big
+                    : small
+              }`}
             >
               <img
                 src={photo.src}
                 onError={showFallback}
                 alt={photo.title}
-                className={`h-full w-full ${photos.length === 1 ? "bg-navy object-contain" : "object-cover"} transition duration-500 group-hover:scale-105`}
+                className={`h-full w-full ${
+                  photos.length === 1
+                    ? "bg-navy object-contain"
+                    : "object-cover"
+                } transition duration-500 group-hover:scale-105`}
               />
+
               {photo.type === "video" && (
                 <span className="absolute inset-0 flex items-center justify-center bg-navy-darker/30">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold bg-cream text-navy transition group-hover:scale-110">
-                    <Play aria-hidden="true" size={24} fill="currentColor" />
+                    <Play
+                      aria-hidden="true"
+                      size={24}
+                      fill="currentColor"
+                    />
                   </span>
                 </span>
               )}
@@ -50,7 +66,11 @@ export default function PhotoGrid({ items: photos }) {
         </div>
       </Container>
 
-      <Lightbox items={photos} active={active} setActive={setActive} />
+      <Lightbox
+        items={photos}
+        active={active}
+        setActive={setActive}
+      />
     </section>
   );
 }

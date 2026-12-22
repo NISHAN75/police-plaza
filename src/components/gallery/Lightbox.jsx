@@ -1,3 +1,4 @@
+
 import { useLenis } from "lenis/react";
 import { useEffect } from "react";
 import YARL from "yet-another-react-lightbox";
@@ -11,14 +12,25 @@ export default function Lightbox({ items, active, setActive }) {
 
   useEffect(() => {
     if (!open) return undefined;
+
     lenis?.stop();
-    return () => lenis?.start();
+
+    return () => {
+      lenis?.start();
+    };
   }, [open, lenis]);
 
   const slides = items.map((item) =>
     item.type === "video"
-      ? { type: "youtube", video: item.video, title: item.title }
-      : { src: item.src, alt: item.title },
+      ? {
+          type: "youtube",
+          video: item.video,
+          title: item.title,
+        }
+      : {
+          src: item.src,
+          alt: item.title,
+        },
   );
 
   return (
@@ -27,20 +39,43 @@ export default function Lightbox({ items, active, setActive }) {
       index={active ?? 0}
       close={() => setActive(null)}
       slides={slides}
-      styles={{ container: { backgroundColor: "rgba(0, 0, 0, 0.8)" } }}
-      on={{ view: ({ index }) => open && setActive(index) }}
-      carousel={{ finite: single, padding: 0 }}
-      controller={{ closeOnBackdropClick: true }}
+      styles={{
+        container: {
+          backgroundColor: "rgba(0, 0, 0, 0.8)",
+        },
+      }}
+      on={{
+        view: ({ index }) => open && setActive(index),
+      }}
+      carousel={{
+        finite: single,
+        padding: 0,
+      }}
+      controller={{
+        closeOnBackdropClick: true,
+      }}
       render={{
-        ...(single && { buttonPrev: () => null, buttonNext: () => null }),
+        ...(single && {
+          buttonPrev: () => null,
+          buttonNext: () => null,
+        }),
         slide: ({ slide, offset }) => {
-          if (slide.type !== "youtube") return undefined; 
+          if (slide.type !== "youtube") return undefined;
+
           return (
             <div
               className="shrink-0 overflow-hidden rounded-xl bg-black shadow-2xl"
-              style={{ width: "min(92vw, 48dvh)", aspectRatio: "9 / 16" }}
+              style={{
+                width: "min(92vw, 48dvh)",
+                aspectRatio: "9 / 16",
+              }}
             >
-              {offset === 0 && <DriveVideo src={slide.video} title={slide.title} />}
+              {offset === 0 && (
+                <DriveVideo
+                  src={slide.video}
+                  title={slide.title}
+                />
+              )}
             </div>
           );
         },

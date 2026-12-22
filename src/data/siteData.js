@@ -1,6 +1,6 @@
+
 import gallery from "./gallery.json";
 import { videoLinks } from "./video.js";
-
 
 export const navLinks = [
   { label: "Home", to: "/" },
@@ -73,13 +73,22 @@ export const socialLinks = [
   { label: "YouTube", href: "https://www.youtube.com/" },
 ];
 
-
+// Gallery data
 export const galleryItems = gallery.map((item) =>
-  item.type === "video" ? { ...item, ...videoLinks(item.link || item.id) } : item,
+  item.type === "video"
+    ? {
+        ...item,
+        ...videoLinks(item.link || item.id),
+      }
+    : item,
 );
 
+// Home page featured video
+export const homeVideo = galleryItems.find(
+  (item) => item.type === "video" && item.home,
+);
 
-export const homeVideo = galleryItems.find((item) => item.type === "video" && item.home);
+// Home page featured photos
 export const homePhotos = galleryItems
   .filter((item) => item.type === "image" && item.home)
   .slice(0, 4);
