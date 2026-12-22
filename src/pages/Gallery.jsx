@@ -2,6 +2,7 @@ import FloorGallery from "../components/gallery/FloorGallery.jsx";
 import PhotoGrid from "../components/gallery/PhotoGrid.jsx";
 import CTASection from "../components/ui/CTASection.jsx";
 import PageHero from "../components/ui/PageHero.jsx";
+import { galleryItems } from "../data/siteData.js";
 
 export default function Gallery() {
   return (
@@ -14,7 +15,7 @@ export default function Gallery() {
         subtitle="Explore our spaces, architecture and experiences."
         image="/images/banner/banner-img-01.jpg"
       />
-      <PhotoGrid />
+      <PhotoGrid items={galleryItems} />
       <FloorGallery />
       <CTASection
         title="Experience the Elegance of"

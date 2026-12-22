@@ -11,14 +11,14 @@ export const navLinks = [
 
 // Floor-er chobi bodlate hole shudhu "image" path ta edit koro
 export const floorLinks = [
-  { id: "lgf", label: "LGF – Lower Ground Floor", to: "/projects/lgf", name: "Lower Ground Floor", image: "/images/gallery/lower-ground-floor.jpeg" },
-  { id: "gf", label: "GF – Ground Floor", to: "/projects/gf", name: "Ground Floor", image: "/images/gallery/ground-floor.jpeg" },
-  { id: "l1", label: "L1 – Floor Plan", to: "/projects/l1", name: "Floor Plan", image: "/images/gallery/level-1.jpeg" },
-  { id: "l2", label: "L2 – Commercial Floor", to: "/projects/l2", name: "Commercial Floor", image: "/images/gallery/level-2-p-1.jpeg" },
-  { id: "l3", label: "L3 – Shopping Floor", to: "/projects/l3", name: "Shopping Floor", image: "/images/gallery/level-3.jpeg" },
-  { id: "l4", label: "L4 – Business Floor", to: "/projects/l4", name: "Business Floor", image: "/images/gallery/level-4.jpeg" },
-  { id: "l5", label: "L5 – Lifestyle Floor", to: "/projects/l5", name: "Lifestyle Floor", image: "/images/gallery/level-5.jpeg" },
-  { id: "l6", label: "L6 – Floor Plan", to: "/projects/l6", name: "Floor Plan", image: "/images/gallery/level-6.jpeg" },
+  { id: "lgf", label: "LGF – Lower Ground Floor", to: "/projects/lgf", name: "Lower Ground Floor", image: "/images/floor/lower-ground-floor.jpeg" },
+  { id: "gf", label: "GF – Ground Floor", to: "/projects/gf", name: "Ground Floor", image: "/images/floor/ground-floor.jpeg" },
+  { id: "l1", label: "L1 – Floor Plan", to: "/projects/l1", name: "Floor Plan", image: "/images/floor/level-1.jpeg" },
+  { id: "l2", label: "L2 – Commercial Floor", to: "/projects/l2", name: "Commercial Floor", image: "/images/floor/level-2-p-1.jpeg" },
+  { id: "l3", label: "L3 – Shopping Floor", to: "/projects/l3", name: "Shopping Floor", image: "/images/floor/level-3.jpeg" },
+  { id: "l4", label: "L4 – Business Floor", to: "/projects/l4", name: "Business Floor", image: "/images/floor/level-4.jpeg" },
+  { id: "l5", label: "L5 – Lifestyle Floor", to: "/projects/l5", name: "Lifestyle Floor", image: "/images/floor/level-5.jpeg" },
+  { id: "l6", label: "L6 – Floor Plan", to: "/projects/l6", name: "Floor Plan", image: "/images/floor/level-6.jpeg" },
 ];
 
 // Phone Numbers

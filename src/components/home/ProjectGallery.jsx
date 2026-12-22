@@ -83,7 +83,7 @@ export default function ProjectGallery() {
           {photos.map((photo) => (
             <Link
               key={photo.title}
-              to={photo.to ?? "/gallery"}
+              to={photo.to?.replace("/projects/", "/gallery/") ?? "/gallery"}
               className={`group relative aspect-[4/3] overflow-hidden rounded-sm border border-gold-border ${focusRing}`}
             >
               <img
