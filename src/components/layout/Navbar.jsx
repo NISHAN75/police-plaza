@@ -16,7 +16,7 @@ function Brand({ onClick }) {
       to="/"
       onClick={onClick}
       className="inline-flex shrink-0 items-center gap-2.5 rounded-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-navy"
-      aria-label="Police Plaza, Sreenagar, Munshiganj home"
+      aria-label="Police Plaza Sreenagar, Munshigonj home"
     >
       <Building2
         aria-hidden="true"
@@ -24,8 +24,8 @@ function Brand({ onClick }) {
         strokeWidth={1.6}
       />
       <span className="flex flex-col font-heading text-base font-semibold leading-[1.05] tracking-[0.08em] sm:text-lg">
-        <span>POLICE</span>
-        <span className="text-gold">PLAZA</span>
+        <span>Police Plaza </span>
+        <span className="text-gold">Sreenagar, Munshigonj</span>
       </span>
     </Link>
   );

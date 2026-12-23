@@ -16,7 +16,7 @@ export default function Home() {
       {/* <ChairmanMessage /> */}
       <CTASection
         title="Discover Opportunities at"
-        highlight="Police Plaza, Sreenagar, Munshiganj."
+        highlight="Police Plaza Sreenagar, Munshigonj."
         buttonLabel="Contact Us"
         buttonTo="/contact"
       />

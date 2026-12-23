@@ -314,7 +314,7 @@ export default function Contact() {
             {imageAvailable ? (
               <img
                 src="/images/building-1.svg"
-                alt="Placeholder illustration of a Police Plaza, Sreenagar, Munshiganj commercial building"
+                alt="Placeholder illustration of a Police Plaza Sreenagar, Munshigonj commercial building"
                 onError={() => setImageAvailable(false)}
                 className="absolute inset-0 h-full w-full object-cover"
               />

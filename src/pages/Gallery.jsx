@@ -24,8 +24,8 @@ export default function Gallery() {
       <PageHero
         compact
         eyebrow="Photo Gallery"
-        title="A Closer Look at Police Plaza, Sreenagar, Munshiganj."
-        highlight="Police Plaza, Sreenagar, Munshiganj."
+        title="A Closer Look at Police Plaza Sreenagar, Munshigonj."
+        highlight="Police Plaza Sreenagar, Munshigonj."
         subtitle="Explore our spaces, architecture and experiences."
         image="/images/banner/banner-img-01.jpg"
       />
@@ -36,7 +36,7 @@ export default function Gallery() {
 
       <CTASection
         title="Experience the Elegance of"
-        highlight="Police Plaza, Sreenagar, Munshiganj."
+        highlight="Police Plaza Sreenagar, Munshigonj."
         buttonLabel="Contact Us"
         buttonTo="/contact"
       />

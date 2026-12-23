@@ -37,10 +37,10 @@ export const emailAddresses = [
 
 // Office Addresses
 export const siteOfficeAddress =
-  "Sreenagar Bazar, Munshigonj, Bangladesh";
-
+  "Sreenagar, Munshiganj, Bangladesh";
 export const corporateOfficeAddress =
   "Minar Plaza (2nd Floor), 8 Wiseghat, Kotwali, Dhaka-1100, Bangladesh";
+
 
 // Backward-compatible primary contact values
 export const phone = phoneNumbers[0] || "";
@@ -54,12 +54,16 @@ export const officeSchedule = [
   { days: "Every Day", hours: "7:00 AM – 8:00 PM" },
 ];
 
-// Google Maps
+
+
+
+
+// Google Maps - satellite view + naam
 export const mapEmbedUrl =
-  "https://maps.google.com/maps?q=Sreenagar%20Bazar%2C%20Munshigonj%2C%20Bangladesh&z=14&output=embed";
+  "https://maps.google.com/maps?q=Police+Plaza+Sreenagar+Munshigonj&ll=23.5364199,90.2848945&t=h&z=18&output=embed";
 
 export const directionsUrl =
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteOfficeAddress)}`;
+  "https://www.google.com/maps/dir/?api=1&destination=23.5364199,90.2848945";
 
 // Website Information
 export const copyrightYear = 2026;
