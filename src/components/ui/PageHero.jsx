@@ -10,14 +10,11 @@ export default function PageHero({
   subtitle,
   image = "/images/hero.svg",
   ctaButtons = [],
-  compact = false,
 }) {
   const [imageAvailable, setImageAvailable] = useState(true);
   const highlightIndex = highlight ? title.indexOf(highlight) : -1;
-  const sectionSize = compact
-    ? "min-h-[520px] md:min-h-[540px]"
-    : "min-h-[560px] md:min-h-[640px]";
-    const containerSize = sectionSize;
+  // Shob banner-er height ekhan theke bodlan (HeroBanner.jsx-eo same value)
+  const sectionSize = "min-h-[420px]";
 
   return (
     <section className={`relative isolate ${sectionSize} overflow-hidden bg-navy text-white`}>
@@ -35,7 +32,7 @@ export default function PageHero({
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/25" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/60 via-transparent to-navy/10 md:hidden" />
 
-      <Container className={`flex ${containerSize} items-center pb-14 pt-32`}>
+      <Container className={`flex ${sectionSize} items-center pb-8 pt-24`}>
         <motion.div
           className="max-w-2xl"
           initial={{ opacity: 0, y: 18 }}
@@ -43,12 +40,12 @@ export default function PageHero({
           transition={{ duration: 0.55 }}
         >
           {eyebrow && (
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-light">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-gold-light">
               <span className="mr-3 inline-block h-px w-8 align-middle bg-gold" />
               {eyebrow}
             </p>
           )}
-          <h1 className="font-heading text-4xl font-semibold leading-[1.12] sm:text-5xl md:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold leading-[1.15] lg:text-5xl">
             {highlightIndex < 0 ? (
               title
             ) : (
@@ -62,12 +59,12 @@ export default function PageHero({
             )}
           </h1>
           {subtitle && (
-            <p className="mt-6 max-w-xl text-base leading-7 text-white/75 md:text-lg">
+            <p className="mt-3 max-w-md text-base leading-7 text-white/85">
               {subtitle}
             </p>
           )}
           {ctaButtons.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-4">
               {ctaButtons.map((button, index) => (
                 <span key={index}>{button}</span>
               ))}
@@ -77,7 +74,7 @@ export default function PageHero({
         {!imageAvailable && (
           <Building2
             aria-hidden="true"
-            className="absolute bottom-10 right-8 hidden h-64 w-64 text-gold/20 md:block"
+            className="absolute bottom-10 right-8 hidden h-48 w-48 text-gold/20 md:block"
             strokeWidth={0.7}
           />
         )}

@@ -17,7 +17,7 @@ export default function HeroBanner() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-darker via-navy/80 to-transparent" />
       <div className="absolute inset-0 -z-10 bg-navy/40 md:hidden" />
 
-      <Container className="flex min-h-[440px] items-center pb-10 pt-24 md:min-h-[460px]">
+      <Container className="flex min-h-[420px] items-center pb-8 pt-24">
         <motion.div
           className="max-w-2xl"
           initial={{ opacity: 0, y: 18 }}
@@ -29,12 +29,12 @@ export default function HeroBanner() {
             A Destination
             <span className="block text-gold-light">Beyond Expectations.</span>
           </h1>
-          <p className="mt-4 max-w-md text-base leading-7 text-white/85">
-            Police Plaza Sreenagar, Munshigonj — a premium commercial real estate and shopping
-            destination, where business, lifestyle and opportunity come
-            together.
+          <p className="mt-3 max-w-md text-base leading-7 text-white/85">
+            Police Plaza Sreenagar, Munshigonj — a premium commercial real estate
+            and shopping destination, where business, lifestyle and opportunity
+            come together.
           </p>
-          <div className="mt-6 flex flex-wrap gap-4">
+          <div className="mt-5 flex flex-wrap gap-4">
             <Button to="/projects/l1" arrow>
               Explore Our Projects
             </Button>

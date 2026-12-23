@@ -2,30 +2,30 @@ import { motion } from "framer-motion";
 import Button from "../ui/Button.jsx";
 import Container from "../ui/Container.jsx";
 
-// Chobir dan pash ta baka (slant) korar jonno
-const slantShape = { clipPath: "polygon(0 0, 92% 0, 100% 100%, 0 100%)" };
+// Chobir bam pash ta baka (slant) korar jonno
+const slantShape = { clipPath: "polygon(8% 0, 100% 0, 100% 100%, 0 100%)" };
 
 export default function AboutSection({ eyebrow, slanted = true, buttonTo = "/about" }) {
   const shape = slanted ? slantShape : undefined;
 
   return (
     <section className="bg-cream py-12 md:py-16">
-      <Container className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
+      <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.25fr]">
         <motion.div
-          initial={{ opacity: 0, x: -24 }}
+          initial={{ opacity: 0, x: 24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="relative"
+          className="relative lg:order-last"
         >
           {/* pichoner gold border */}
           <div
             aria-hidden="true"
             style={shape}
-            className="absolute inset-0 -translate-x-2 translate-y-1 bg-gold"
+            className="absolute inset-0 translate-x-2 translate-y-1 bg-gold"
           />
           {slanted && (
-            <div aria-hidden="true" style={shape} className="absolute inset-0 translate-x-2 bg-gold" />
+            <div aria-hidden="true" style={shape} className="absolute inset-0 -translate-x-2 bg-gold" />
           )}
           <img
             src="/images/about/about-img.jpg"
