@@ -13,7 +13,7 @@ export function videoLinks(link) {
   if (id?.length === 11) {
     return {
       src: `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
-      video: `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&rel=0`,
+      video: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`,
     };
   }
   return {
